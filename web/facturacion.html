@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Facturación - La Parrilla Mar y Tierra</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .factura-page {
+            padding: 2rem 0;
+        }
+        .factura-card {
+            background: var(--color-blanco);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-md);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .factura-header {
+            display:flex;
+            align-items:center;
+            gap:1rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+        .factura-header img { width: 80px; height:80px; border-radius:6px; object-fit:cover }
+        .factura-grid { display:grid; grid-template-columns: minmax(320px, 1.2fr) 1fr; gap:2rem }
+        .form-group { margin-bottom:1rem }
+        label { font-weight:700; display:block; margin-bottom:0.35rem; color: var(--color-verde-oscuro) }
+        input, select, textarea { width:100%; padding:0.75rem; border:1px solid var(--color-azul-claro); border-radius:10px; background: #fbfbfb; transition: border-color 0.2s ease }
+        input:focus, select:focus, textarea:focus { border-color: var(--color-verde-claro); outline: none; }
+        .actions { display:flex; gap:0.75rem; flex-wrap: wrap; margin-top:1rem }
+        .invoice-preview { background: #f6f7fb; padding:1rem; border-radius:10px; border:1px solid #dde0e6; max-height:540px; overflow:auto }
+        .invoice-preview h4 { margin-top:0; color: var(--color-verde-oscuro); }
+        .section-title { margin-top:1.5rem; margin-bottom:1rem; font-size:1rem; letter-spacing:0.02em; color: var(--color-verde-claro); text-transform: uppercase; }
+        .factura-card { padding: 2rem; }
+        .invoice-summary { display:grid; gap:0.75rem; margin-top:1rem; }
+        .tag { display:inline-flex; align-items:center; gap:0.35rem; background: var(--color-azul-claro); color: var(--color-verde-oscuro); padding:0.35rem 0.75rem; border-radius:999px; font-size:0.85rem; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="../LOGO/logo.jpg" alt="Logo">
+                <span>LA PARRILLA MAR Y TIERRA</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="admin/">Admin</a></li>
+                <li><a href="facturacion.html" class="admin-btn">Facturación</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="factura-page container">
+        <div class="factura-card">
+            <div class="factura-header">
+                <img src="../LOGO/logo.jpg" alt="Logo">
+                <div>
+                    <h2>Generar Factura</h2>
+                    <div class="small">Complete los datos del receptor y el detalle del ticket para generar la factura en PDF.</div>
+                </div>
+            </div>
+
+            <div class="factura-grid">
+                <div>
+                    <form id="facturaForm">
+                        <div class="form-group">
+                            <label for="ticketId">Folio / Ticket</label>
+                            <input id="ticketId" placeholder="Ej. TCK-0001" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rfc">RFC (Receptor)</label>
+                            <input id="rfc" placeholder="RFC del cliente" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="razonSocial">Razón Social / Nombre</label>
+                            <input id="razonSocial" placeholder="Nombre o razón social" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="usoCfdi">Uso de CFDI</label>
+                            <select id="usoCfdi" required>
+                                <option value="">Selecciona uso de CFDI</option>
+                                <option value="G01">G01 - Adquisición de mercancías</option>
+                                <option value="G02">G02 - Devoluciones, descuentos o bonificaciones</option>
+                                <option value="G03">G03 - Gastos en general</option>
+                                <option value="I01">I01 - Construcciones</option>
+                                <option value="I02">I02 - Mobiliario y equipo de oficina por compras</option>
+                                <option value="P01">P01 - Por definir</option>
+                                <option value="D01">D01 - Honorarios médicos</option>
+                                <option value="D02">D02 - Gastos médicos</option>
+                                <option value="D03">D03 - Gastos funerarios</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regimen">Régimen Fiscal</label>
+                            <select id="regimen" required>
+                                <option value="">Selecciona régimen</option>
+                                <option value="601">601 - General de Ley Personas Morales</option>
+                                <option value="603">603 - Personas Morales con Fines no Lucrativos</option>
+                                <option value="605">605 - Sueldos y Salarios e Ingresos Asimilados a Salarios</option>
+                                <option value="606">606 - Arrendamiento</option>
+                                <option value="607">607 - Régimen de Enajenación o Adquisición de Bienes</option>
+                                <option value="608">608 - Productos Agrícolas, Ganaderos, Silvícolas y Pesqueros</option>
+                                <option value="611">611 - Residentes en el Extranjero sin Establecimiento Permanente en México</option>
+                                <option value="612">612 - Personas Físicas con Actividades Empresariales y Profesionales</option>
+                                <option value="621">621 - Incorporación Fiscal</option>
+                                <option value="622">622 - Actividades Agrícolas, Ganaderas, Silvícolas y Pesqueras</option>
+                                <option value="623">623 - Opcional para Grupos de Sociedades</option>
+                                <option value="624">624 - Cooperativas de Producción</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="formaPago">Forma de Pago</label>
+                            <select id="formaPago" required>
+                                <option value="">Selecciona forma de pago</option>
+                                <option value="01">01 - Efectivo</option>
+                                <option value="02">02 - Cheque nominativo</option>
+                                <option value="03">03 - Transferencia electrónica</option>
+                                <option value="04">04 - Tarjeta de crédito</option>
+                                <option value="05">05 - Monedero electrónico</option>
+                                <option value="08">08 - Vales de despensa</option>
+                                <option value="28">28 - Tarjeta de débito</option>
+                                <option value="99">99 - Por definir</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="metodoPago">Método de Pago</label>
+                            <select id="metodoPago" required>
+                                <option value="">Selecciona método</option>
+                                <option value="PUE">PUE - Pago en una sola exhibición</option>
+                                <option value="PPD">PPD - Pago en parcialidades o diferido</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="receptorDireccion">Dirección Fiscal</label>
+                            <input id="receptorDireccion" placeholder="Calle, número, colonia, ciudad" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="receptorEmail">Correo electrónico</label>
+                            <input id="receptorEmail" placeholder="correo@cliente.com" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="receptorTelefono">Teléfono</label>
+                            <input id="receptorTelefono" placeholder="(999) 123-4567" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ticketDetalle">Detalle del ticket (líneas con ítem - cantidad - precio)</label>
+                            <textarea id="ticketDetalle" rows="8" placeholder="Ej:\nTaco pastor x2 | 80.00\nLimonada x1 | 25.00\n"></textarea>
+                        </div>
+
+                        <div class="actions">
+                            <button type="submit" class="btn-primary">Generar factura (PDF)</button>
+                            <a href="index.html" class="btn-secondary">Volver</a>
+                        </div>
+                    </form>
+                </div>
+
+                <div>
+                    <h3>Vista previa</h3>
+                    <div class="invoice-preview" id="invoicePreview">
+                        <p class="small">La vista previa mostrará el contenido tal y como se incluirá en el PDF.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <script src="js/facturacion-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "La Parrilla Mar y Tierra",
+  "short_name": "LaParrilla",
+  "description": "Panel administrativo de La Parrilla Mar y Tierra.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#ffffff",
+  "theme_color": "#0A0F2B",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "../../LOGO/logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "../../LOGO/logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
